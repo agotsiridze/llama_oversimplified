@@ -5,3 +5,5 @@ __pycache__/
 logs/
 chatbot/workplace/openAIchat/temp.txt
 AGENTS.md
+strata_data/
+strata_models/

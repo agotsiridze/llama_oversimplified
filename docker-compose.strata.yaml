@@ -25,8 +25,8 @@ services:
     shm_size: '16g'
     volumes:
       - ./strata:/app
-      - ./models:/models
-      - ./data:/data
+      - ./strata_models:/models
+      - ./strata_data:/data
     ports:
       - "${PORT}:${PORT}"
     stdin_open: true
