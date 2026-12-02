@@ -7,6 +7,10 @@ services:
       - ./chatbot/workplace:/workplace
     ports:
       - 7860:7860
+    devices:
+      - /dev/snd:/dev/snd
+    group_add:
+      - audio
     stdin_open: true
     tty: true
 
