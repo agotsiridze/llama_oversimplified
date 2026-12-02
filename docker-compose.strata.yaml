@@ -14,29 +14,22 @@ services:
     stdin_open: true
     tty: true
 
-  llama_cpp_server:
+  strata_server:
     build:
-      context: ./llama_server
+      context: ./strata
       args:
         CUDA_VERSION: ${CUDA_VERSION}
         PORT: ${PORT}
-    container_name: llama_cpp_server
+    container_name: strata_server
     env_file: ".env"
     shm_size: '16g'
     volumes:
-      - ./llama_server:/app
+      - ./strata:/app
+      - ./strata_models:/models
+      - ./strata_data:/data
     ports:
       - "${PORT}:${PORT}"
     stdin_open: true
     tty: true
     devices:
       - nvidia.com/gpu=all
-    # deploy:
-    #   resources:
-    #     reservations:
-    #     devices:
-    #       - nvidia.com/gpu=all
-    #       # devices:
-    #       #   - driver: nvidia
-    #       #     count: all
-    #       #     capabilities: [gpu]
