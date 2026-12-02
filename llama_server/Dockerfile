@@ -8,12 +8,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /src
-RUN git clone --recursive https://github.com/ggerganov/llama.cpp.git . \
+RUN git clone --recursive https://github.com/ggml-org/llama.cpp.git . \
     && git log -1 --format=%cd
 RUN cmake -B build -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=120 -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_EXE_LINKER_FLAGS="-L/usr/local/cuda/lib64/stubs -lcuda" \
     -DCMAKE_SHARED_LINKER_FLAGS="-L/usr/local/cuda/lib64/stubs -lcuda" \
-    && cmake --build build --config Release -j$(nproc) --target llama-server llama-cli
+    && cmake --build build --config Release -j$(nproc) --target llama-server llama-cli llama-tts
 RUN test -f /src/build/bin/llama-server || (echo "BUILD FAILED - binary not found" && exit 1)
 
 
