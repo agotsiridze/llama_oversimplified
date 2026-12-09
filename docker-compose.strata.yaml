@@ -3,6 +3,9 @@ services:
   chat_client:
     build: ./chatbot
     container_name: chat_client
+    env_file: ".env"
+    environment:
+      BACKEND_URL: http://strata_server
     volumes:
       - ./chatbot/workplace:/workplace
     ports:
@@ -25,8 +28,6 @@ services:
     shm_size: '16g'
     volumes:
       - ./strata:/app
-      - ./strata_models:/models
-      - ./strata_data:/data
     ports:
       - "${PORT}:${PORT}"
     stdin_open: true
