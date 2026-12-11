@@ -1,4 +1,5 @@
 from typing import Any
+import os
 
 from openai import OpenAI
 
@@ -7,7 +8,14 @@ from schemas import Message, Content, Roles, ChatReply
 from img_refferences import image_contents, image_content_from_internet
 from utils import Summary
 
-client = OpenAI(base_url="http://llama_cpp_server:8081/v1", api_key="none")
+strata_api_key = os.environ.get("API_KEY")
+backend_url = os.environ.get("BACKEND_URL")
+port = os.environ.get("PORT")
+
+url = f"{backend_url}:{port}/v1"
+
+
+client = OpenAI(api_key=strata_api_key, base_url=url)
 openAI_config = OpenAIConfig()
 summary = Summary()
 

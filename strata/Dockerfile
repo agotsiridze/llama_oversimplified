@@ -53,6 +53,7 @@ ARG PORT
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV LD_LIBRARY_PATH=/src:$LD_LIBRARY_PATH
+ENV PATH="/src/terminal/bin:${PATH}"
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
 libgomp1 \
