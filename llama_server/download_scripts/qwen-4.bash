@@ -2,7 +2,7 @@ set -euo pipefail
 
 . /app/download_scripts/download.bash
 
-# pids=()
+pids=()
 
 download \
     "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF/resolve/main/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00001-of-00002.gguf" \

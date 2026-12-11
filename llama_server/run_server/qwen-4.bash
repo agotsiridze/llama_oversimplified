@@ -1,7 +1,7 @@
 SERVER="/src/llama-server"
 THREADS=8   # set to your PHYSICAL core count
 
-MODEL="/app/models/base_models/Qwen4-35B-A3B-abliterated-Mix-33G.gguf"
+MODEL="/app/models/base_models/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00001-of-00002.gguf"
 MMPROJ="/app/models/mmproj/mmproj-Qwen4-35B-A3B-BF16.gguf"
 LORA="/app/models/LoRA/Qwen4-35B-A3B-Uncensored-LoRA.gguf"
 
@@ -15,6 +15,8 @@ $SERVER \
   -ngl 99 \
   -np 1 \
   -c 131072 \
+  -ctk q8_0 -ctv q8_0 \
+  --n-cpu-moe 10 \
   -fa on \
   --jinja \
   --load-mode mmap \
@@ -25,4 +27,6 @@ $SERVER \
   --temp 1.0 \
   --top-p 0.95 \
   --top-k 20 \
-  --min-p 0.0
+  --min-p 0.0 \
+  --port $PORT \
+  --host 0.0.0.0
