@@ -1,0 +1,36 @@
+services:
+#client side is not done, use GUI instead
+  chat_client:
+    build: ./chatbot
+    container_name: chat_client
+    env_file: ".env"
+    environment:
+      BACKEND_URL: http://basalt_server
+    volumes:
+      - ./chatbot/workplace:/workplace
+    ports:
+      - 7860:7860
+    devices:
+      - /dev/snd:/dev/snd
+    group_add:
+      - audio
+    stdin_open: true
+    tty: true
+
+  basalt_server:
+    build:
+      context: ./basalt
+      args:
+        CUDA_VERSION: ${CUDA_VERSION}
+        PORT: ${PORT}
+    container_name: basalt_server
+    env_file: ".env"
+    shm_size: '16g'
+    volumes:
+      - ./basalt:/app
+    ports:
+      - "${PORT}:${PORT}"
+    stdin_open: true
+    tty: true
+    devices:
+      - nvidia.com/gpu=all
