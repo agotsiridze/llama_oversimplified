@@ -38,6 +38,9 @@ COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /usr/local/bin/
 WORKDIR /src
 COPY --from=builder /src/bin/ /src/bin/
 COPY --from=builder /src/pyproject.toml /src/uv.lock /src/
+COPY --from=builder /src/serve /src/serve
+COPY --from=builder /src/data  /src/data
+COPY --from=builder /src/tools /src/tools
 RUN uv sync
 
 ENV PATH=/src/bin:$PATH

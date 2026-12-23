@@ -1,0 +1,18 @@
+{
+    "version": 2,
+    "models": [
+        {
+            "model": "/app/models/base_models/Qwen4-35B-A3B-Uncensored-NVFP4.basalt",
+            "alias": "qwen4",
+            "gpu": 0,
+            "kv": "int8",
+            "max-context": 131072,
+            "ple-io": "ram"
+        }
+    ],
+    "server": {
+        "host": "0.0.0.0",
+        "port": 8081,
+        "allowed-host": "*"
+    }
+}
